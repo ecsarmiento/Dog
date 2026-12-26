@@ -11,32 +11,50 @@
     <nav class="nav">
       <div class="logo">🐾 PawSky</div>
       <div class="nav-links">
-        <a href="#learn">Learn</a>
+        <a href="#learn">20 Breeds</a>
+        <a href="#facts">50 Dog Facts</a>
         <a href="#quiz">Quiz</a>
         <a href="#game">Flying Dog</a>
         <a href="#leaderboard">World Ranking</a>
       </div>
     </nav>
     <h1>For Dog Lovers, Everywhere</h1>
-    <p>Discover amazing dog facts, test your knowledge, play <strong>Flying Dog</strong>, record your run, and climb the worldwide leaderboard!</p>
+    <p>Explore 20 dog breeds, discover 50 amazing dog facts, test your knowledge, play <strong>Flying Dog</strong>, record your run, and climb the worldwide leaderboard!</p>
     <a href="#game" class="btn-primary">Play Flying Dog Now</a>
   </header>
 
   <main>
-    <!-- Interactive Learning Section -->
+    <!-- 20 Dog Breeds Section -->
     <section id="learn" class="section">
-      <h2>Learn About Dogs</h2>
+      <h2>20 Popular Dog Breeds</h2>
+      <p class="subtitle">Click any card to hear the breed fact read aloud!</p>
       <div class="filter-bar">
-        <button class="filter-btn active" data-group="all">All</button>
+        <button class="filter-btn active" data-group="all">All (20)</button>
         <button class="filter-btn" data-group="smart">Smartest</button>
         <button class="filter-btn" data-group="fluffy">Fluffy</button>
         <button class="filter-btn" data-group="family">Family</button>
+        <button class="filter-btn" data-group="tiny">Tiny</button>
+        <button class="filter-btn" data-group="athletic">Athletic</button>
       </div>
       <div id="breed-grid" class="card-grid"></div>
     </section>
 
+    <!-- 50 Facts About Dogs Section -->
+    <section id="facts" class="section alt-bg">
+      <h2>50 Amazing Things About Dogs</h2>
+      <p class="subtitle">Browse or filter 50 broad facts about dog senses, behavior, history, and care.</p>
+      <div class="filter-bar">
+        <button class="fact-filter-btn active" data-cat="all">All (50)</button>
+        <button class="fact-filter-btn" data-cat="senses">Senses & Body</button>
+        <button class="fact-filter-btn" data-cat="behavior">Behavior</button>
+        <button class="fact-filter-btn" data-cat="history">History</button>
+        <button class="fact-filter-btn" data-cat="care">Health & Care</button>
+      </div>
+      <div id="facts-grid" class="facts-grid"></div>
+    </section>
+
     <!-- Quick Interactive Quiz -->
-    <section id="quiz" class="section alt-bg">
+    <section id="quiz" class="section">
       <h2>Quick Dog Lover Quiz</h2>
       <div class="quiz-box">
         <p id="quiz-question">Loading question...</p>
@@ -47,7 +65,7 @@
     </section>
 
     <!-- Flying Dog Game + Recorder -->
-    <section id="game" class="section">
+    <section id="game" class="section alt-bg">
       <h2>Flying Dog (Fluffy Edition)</h2>
       <p class="subtitle">Tap, click, or press <strong>Space</strong> to flap through the bone gates! Record your run and save your score worldwide.</p>
 
@@ -87,7 +105,7 @@
     </section>
 
     <!-- Worldwide Leaderboard -->
-    <section id="leaderboard" class="section alt-bg">
+    <section id="leaderboard" class="section">
       <h2>🌍 Permanent Worldwide Ranking</h2>
       <button id="refresh-lb" class="btn-secondary">Refresh Ranking</button>
       <table class="lb-table">
