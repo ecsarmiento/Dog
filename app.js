@@ -1,14 +1,28 @@
 // Cloudflare Worker URL for the permanent worldwide leaderboard
 const LEADERBOARD_API = "https://blue-firefly-5688.ecsarmiento03.workers.dev";
 
-/* ---------- 1. LEARN ABOUT DOGS ---------- */
+/* ---------- 1. 20 DOG BREEDS ---------- */
 const breeds = [
   { name: "Border Collie", group: "smart", emoji: "🐕", fact: "Widely considered the smartest dog breed; can learn a new command in under 5 repetitions." },
   { name: "Samoyed", group: "fluffy", emoji: "☁️", fact: "Famous for their thick white coat and the cheerful 'Sammy smile' that prevents drool from freezing." },
   { name: "Golden Retriever", group: "family", emoji: "🦮", fact: "Gentle, loyal, and originally bred in Scotland to retrieve waterfowl gently." },
   { name: "Poodle", group: "smart", emoji: "🐩", fact: "Extremely intelligent water retrievers with low-shedding curly coats." },
   { name: "Pomeranian", group: "fluffy", emoji: "🧸", fact: "Tiny fluffy descendants of large Arctic sled dogs, full of energy and personality." },
-  { name: "Beagle", group: "family", emoji: "🐶", fact: "Has around 220 million scent receptors—about 44 times more than humans!" }
+  { name: "Beagle", group: "family", emoji: "🐶", fact: "Has around 220 million scent receptors—about 44 times more than humans!" },
+  { name: "German Shepherd", group: "smart", emoji: "🐕‍🦺", fact: "Versatile working dogs known for courage, loyalty, and excelling in search-and-rescue roles." },
+  { name: "Labrador Retriever", group: "family", emoji: "🦴", fact: "Friendly, outgoing, and equipped with webbed paws and an otter-like tail for swimming." },
+  { name: "Siberian Husky", group: "athletic", emoji: "🐺", fact: "Built for endurance sledding; famous for striking blue eyes and expressive 'talking' howls." },
+  { name: "Corgi (Pembroke Welsh)", group: "family", emoji: "🐾", fact: "Low-slung herding dogs originally bred to nip at cattle heels and duck kicks." },
+  { name: "Shih Tzu", group: "tiny", emoji: "🎀", fact: "Known as the 'lion dog,' bred in ancient China to be warm, affectionate palace companions." },
+  { name: "Bichon Frise", group: "fluffy", emoji: "🐑", fact: "Cheerful little dogs with plush, powder-puff white curls and a gentle temperament." },
+  { name: "Chihuahua", group: "tiny", emoji: "✨", fact: "The smallest recognized dog breed, yet packed with huge confidence and devotion." },
+  { name: "Australian Shepherd", group: "athletic", emoji: "🥏", fact: "High-energy herding athletes despite their name—the breed was actually developed in the US." },
+  { name: "Dachshund", group: "tiny", emoji: "🌭", fact: "Nicknamed the 'wiener dog,' originally bred in Germany to track and dig out badgers." },
+  { name: "Chow Chow", group: "fluffy", emoji: "🦁", fact: "One of the oldest breeds, recognized by its lion-like mane and unique blue-black tongue." },
+  { name: "Greyhound", group: "athletic", emoji: "⚡", fact: "The fastest dog breed, capable of sprinting up to 45 mph (72 km/h) yet loves lounging on sofas." },
+  { name: "Doberman Pinscher", group: "smart", emoji: "🛡️", fact: "Sleek, fearless, and remarkably quick learners who bond closely with their families." },
+  { name: "Yorkshire Terrier", group: "tiny", emoji: "👑", fact: "Tiny dogs with silky, hair-like coats originally bred to catch rats in English textile mills." },
+  { name: "Jack Russell Terrier", group: "athletic", emoji: "🎾", fact: "Fearless, bouncy, and capable of jumping more than five times their own height!" }
 ];
 
 const breedGrid = document.getElementById("breed-grid");
@@ -16,12 +30,21 @@ const breedGrid = document.getElementById("breed-grid");
 function renderBreeds(filter = "all") {
   const list = filter === "all" ? breeds : breeds.filter(b => b.group === filter);
   breedGrid.innerHTML = list.map(b => `
-    <article class="dog-card" title="Click to read aloud!">
+    <article class="dog-card" title="Click to read aloud!" onclick="speakText('${b.name}. ${b.fact.replace(/'/g, "\\'")}')">
       <div class="emoji">${b.emoji}</div>
       <h3>${b.name}</h3>
       <p class="fact">${b.fact}</p>
     </article>
   `).join("");
+}
+
+function speakText(text) {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.rate = 1;
+    window.speechSynthesis.speak(msg);
+  }
 }
 
 document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -34,7 +57,87 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 
 renderBreeds();
 
-/* ---------- 2. INTERACTIVE QUIZ ---------- */
+/* ---------- 2. 50 AMAZING THINGS ABOUT DOGS ---------- */
+const dogFacts = [
+  // Senses & Body
+  { cat: "senses", text: "A dog's nose print is as unique as a human fingerprint and can be used to identify them." },
+  { cat: "senses", text: "Dogs can smell roughly 10,000 to 100,000 times better than humans." },
+  { cat: "senses", text: "Dogs have three eyelids—including a thin third eyelid that keeps their eyes moist and protected." },
+  { cat: "senses", text: "Puppies are born blind, deaf, and toothless; their sense of touch develops first." },
+  { cat: "senses", text: "A dog's wet nose helps absorb scent chemicals from the air to smell better." },
+  { cat: "senses", text: "Dogs primarily sweat through the pads of their paws and cool down by panting." },
+  { cat: "senses", text: "Dogs see best in shades of blue and yellow, rather than strictly black and white." },
+  { cat: "senses", text: "Dogs can hear sounds at frequencies up to four times higher than humans can." },
+  { cat: "senses", text: "A dog's normal body temperature is higher than ours, averaging 101°F to 102.5°F (38.3°C–39.2°C)." },
+  { cat: "senses", text: "Dogs have about 18 muscles controlling each ear, letting them tilt and rotate to pinpoint sounds." },
+  { cat: "senses", text: "Dogs possess a special organ called the Jacobson's organ inside the roof of their mouth for detecting pheromones." },
+  { cat: "senses", text: "Adult dogs have 42 teeth—10 more than adult humans!" },
+  { cat: "senses", text: "Dogs have far fewer taste buds than humans (around 1,700 vs. 9,000), which is why smell drives their appetite." },
+  { cat: "senses", text: "Dogs' whiskers act like radar, sensing tiny air currents and nearby objects in the dark." },
+  // Behavior
+  { cat: "behavior", text: "Dogs curl up in a ball to sleep to conserve body heat and protect their vital organs." },
+  { cat: "behavior", text: "A tail wagging slightly to the right usually signals happiness, while to the left can indicate nervousness." },
+  { cat: "behavior", text: "Dogs dream just like humans—you'll often see their paws twitching during REM sleep." },
+  { cat: "behavior", text: "Dogs spin in circles before lying down as an instinct from ancestors flattening grass for a nest." },
+  { cat: "behavior", text: "Yawning can be a calming signal in dogs and is even contagious from humans to dogs." },
+  { cat: "behavior", text: "The 'puppy dog eyes' expression evolved specifically to communicate with humans." },
+  { cat: "behavior", text: "Dogs tilt their heads when you talk to them to better locate sound and read facial expressions." },
+  { cat: "behavior", text: "Bringing you a favorite toy is a dog's way of showing trust and wanting to bond." },
+  { cat: "behavior", text: "The average dog can understand about 165 words and gestures, and smart breeds can learn many more." },
+  { cat: "behavior", text: "Zoomies (sudden bursts of running) are a healthy way dogs release pent-up energy or excitement." },
+  { cat: "behavior", text: "Dogs lean against their favorite humans to feel safe, like getting a hug." },
+  { cat: "behavior", text: "Dogs can sense human emotions like stress, sadness, or joy through voice tone and body chemistry." },
+  { cat: "behavior", text: "Sniffing during walks is mentally stimulating—it's like reading the daily news for dogs!" },
+  { cat: "behavior", text: "Dogs sometimes kick grass after going to the bathroom to spread scent from glands in their paws." },
+  // History
+  { cat: "history", text: "Dogs were the very first animals domesticated by humans, over 15,000 years ago." },
+  { cat: "history", text: "Three dogs survived the sinking of the Titanic—all were small breeds kept in first-class cabins." },
+  { cat: "history", text: "The Basenji is known as the 'barkless dog' because it makes a unique yodeling sound instead." },
+  { cat: "history", text: "Salukis are among the oldest known breeds, appearing in ancient Egyptian carvings thousands of years ago." },
+  { cat: "history", text: "Dalmatians are born completely white and develop their famous spots a few weeks after birth." },
+  { cat: "history", text: "In ancient Rome, dogs were kept as guardians, companions, and even wore spiked collars." },
+  { cat: "history", text: "Newfoundland dogs were bred to assist fishermen and have webbed paws and water-resistant coats." },
+  { cat: "history", text: "The Beatles recorded a high-frequency whistle at the end of 'A Day in the Life' just for Paul McCartney's dog." },
+  { cat: "history", text: "Laika became the first living animal to orbit Earth in 1957." },
+  { cat: "history", text: "There are over 340 recognized dog breeds worldwide, each bred for unique skills or companionship." },
+  // Health & Care
+  { cat: "care", text: "Chocolate is toxic to dogs because it contains theobromine, which dogs cannot metabolize quickly." },
+  { cat: "care", text: "Grapes and raisins can cause sudden kidney failure in dogs and should always be kept out of reach." },
+  { cat: "care", text: "Regular brushing removes loose fur, prevents mats, and helps distribute natural skin oils." },
+  { cat: "care", text: "Dogs need daily mental stimulation through games, training, or puzzle toys—not just physical walks." },
+  { cat: "care", text: "Petting a dog for just 10–15 minutes can lower human blood pressure and reduce stress hormones." },
+  { cat: "care", text: "Hot pavement can burn a dog's paw pads; test the ground with the back of your hand for 5 seconds." },
+  { cat: "care", text: "Small dogs generally live longer than giant breeds, often reaching 14–16+ years." },
+  { cat: "care", text: "Fresh, clean water should always be available—dogs need about 1 ounce of water per pound of body weight daily." },
+  { cat: "care", text: "Dental care matters: brushing a dog's teeth helps prevent gum disease and protects their heart and kidneys." },
+  { cat: "care", text: "Positive reinforcement (treats and praise) is the most effective and humane way to train dogs." },
+  { cat: "care", text: "Dogs can detect certain human health changes, including low blood sugar and oncoming seizures." },
+  { cat: "care", text: "Annual vet checkups help catch hidden health issues early and keep vaccinations up to date." }
+];
+
+const factsGrid = document.getElementById("facts-grid");
+
+function renderFacts(cat = "all") {
+  const list = cat === "all" ? dogFacts : dogFacts.filter(f => f.cat === cat);
+  factsGrid.innerHTML = list.map((f, i) => `
+    <div class="fact-item">
+      <span class="fact-num">#${i + 1}</span>
+      <p>${f.text}</p>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll(".fact-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".fact-filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderFacts(btn.dataset.cat);
+  });
+});
+
+renderFacts();
+
+/* ---------- 3. INTERACTIVE QUIZ ---------- */
 const quizData = [
   {
     q: "How many scent receptors do dogs roughly have compared to humans?",
@@ -50,6 +153,16 @@ const quizData = [
     q: "Why do dogs have wet noses?",
     options: ["To absorb scent chemicals better", "To scare cats", "Because they drink with their nose"],
     answer: 0
+  },
+  {
+    q: "Which breed is known for its unique blue-black tongue?",
+    options: ["Beagle", "Chow Chow", "Poodle"],
+    answer: 1
+  },
+  {
+    q: "Which food is toxic to dogs?",
+    options: ["Carrots", "Chocolate", "Plain cooked chicken"],
+    answer: 1
   }
 ];
 
@@ -90,7 +203,7 @@ nextBtn.addEventListener("click", () => {
 
 loadQuiz();
 
-/* ---------- 3. FLYING DOG (FLUFFY EDITION) GAME ---------- */
+/* ---------- 4. FLYING DOG (FLUFFY EDITION) GAME ---------- */
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 const scoreEl = document.getElementById("current-score");
@@ -146,13 +259,11 @@ function drawBackground() {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Fluffy clouds
   ctx.fillStyle = "rgba(255,255,255,0.85)";
   const cloudX = (frame * 0.5) % (canvas.width + 120);
   drawCloud(canvas.width - cloudX + 40, 80);
   drawCloud((canvas.width - cloudX + 260) % (canvas.width + 120) - 60, 150);
 
-  // Grass ground
   ctx.fillStyle = "#22c55e";
   ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
   ctx.fillStyle = "#16a34a";
@@ -172,13 +283,11 @@ function drawFluffyDog() {
   ctx.translate(dog.x, dog.y);
   ctx.rotate(Math.min(Math.max(dog.vy * 0.05, -0.45), 0.55));
 
-  // Tiny wing
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
   ctx.ellipse(-8, 2 + Math.sin(frame * 0.35) * 3, 12, 7, -0.3, 0, Math.PI * 2);
   ctx.fill();
 
-  // Fluffy body/head
   ctx.fillStyle = "#fff8eb";
   ctx.beginPath();
   ctx.arc(0, 0, dog.radius, 0, Math.PI * 2);
@@ -187,13 +296,11 @@ function drawFluffyDog() {
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Floppy ear
   ctx.fillStyle = "#c27d38";
   ctx.beginPath();
   ctx.ellipse(-8, -4, 7, 11, 0.4, 0, Math.PI * 2);
   ctx.fill();
 
-  // Eye & nose
   ctx.fillStyle = "#1f2937";
   ctx.beginPath();
   ctx.arc(7, -5, 3, 0, Math.PI * 2);
@@ -202,7 +309,6 @@ function drawFluffyDog() {
   ctx.arc(16, 1, 3.2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Smile
   ctx.strokeStyle = "#1f2937";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -215,11 +321,8 @@ function drawFluffyDog() {
 function drawPipes() {
   pipes.forEach(p => {
     ctx.fillStyle = "#f97316";
-    // Top gate
     ctx.fillRect(p.x, 0, p.w, p.top);
-    // Bottom gate
     ctx.fillRect(p.x, p.top + p.gap, p.w, canvas.height - p.top - p.gap - 40);
-    // Caps
     ctx.fillStyle = "#ea580c";
     ctx.fillRect(p.x - 4, p.top - 16, p.w + 8, 16);
     ctx.fillRect(p.x - 4, p.top + p.gap, p.w + 8, 16);
@@ -250,7 +353,6 @@ function update() {
       }
     }
 
-    // Collision check
     if (
       dog.x + dog.radius > p.x &&
       dog.x - dog.radius < p.x + p.w &&
@@ -290,7 +392,6 @@ function loop() {
   }
 }
 
-// Initial welcome frame
 drawBackground();
 drawFluffyDog();
 ctx.fillStyle = "#1f2937";
@@ -298,7 +399,7 @@ ctx.font = "bold 22px system-ui";
 ctx.textAlign = "center";
 ctx.fillText("Tap / Space to Fly!", canvas.width / 2, 180);
 
-/* ---------- 4. VIDEO RECORDING (MediaRecorder) ---------- */
+/* ---------- 5. VIDEO RECORDING (MediaRecorder) ---------- */
 const recordBtn = document.getElementById("record-btn");
 const downloadLink = document.getElementById("download-video");
 let mediaRecorder = null;
@@ -333,7 +434,7 @@ recordBtn.addEventListener("click", () => {
   downloadLink.classList.add("hidden");
 });
 
-/* ---------- 5. WORLDWIDE LEADERBOARD (Cloudflare Worker + localStorage fallback) ---------- */
+/* ---------- 6. WORLDWIDE LEADERBOARD ---------- */
 const lbBody = document.getElementById("leaderboard-body");
 const saveBtn = document.getElementById("save-score-btn");
 const saveStatus = document.getElementById("save-status");
@@ -402,7 +503,7 @@ saveBtn.addEventListener("click", async () => {
 document.getElementById("refresh-lb").addEventListener("click", fetchLeaderboard);
 fetchLeaderboard();
 
-/* ---------- 6. SOCIAL MEDIA SHARING ---------- */
+/* ---------- 7. SOCIAL MEDIA SHARING ---------- */
 function getShareText() {
   return `I scored ${bestScore} in Flying Dog on PawSky! 🐶✈️ Can you beat my score?`;
 }
