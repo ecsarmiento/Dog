@@ -1,46 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawSky — Learn About Dogs & Play Flying Dog</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-  <!-- Header Section Container -->
-  <div>
-    <h1>My Portfolio</h1>
-    <p>Welcome to my site.</p>
-    <a href="about.html">About</a>
-  </div>
-  <div class="card">
-    <h1>My Album</h1>
-    <p>Welcome to my story.</p>
-    <a href="album.html">Album</a>
-  </div>
-  <br>
-  <!-- Main Content Container -->
-  <div>
-    <h2>My Skills</h2>
-    <!-- Unordered List: Bullet points for non-sequential items -->
-    <ul>
-      <li>HTML & CSS</li>
-      <li>JavaScript</li>
-      <li>Web Design</li>
-    </ul>
-    <h2>My Project Steps</h2>
-    <!-- Ordered List: Numbered points for sequential steps -->
-    <ol>
-      <li>Plan the layout</li>
-      <li>Write the code</li>
-      <li>Launch the website</li>
-    </ol>
-    <h2>Featured Image</h2>
-    <img src="photo.jpg" alt="Student coding">
-    <br>
-    <!-- Example of an Absolute Link -->
-    <a href="https://www.rais.ac.th/open-enrollment/?gad_source=1&gad_campaignid=1670298228&gbraid=0AAAAAC4WLgM8wfGBQ0JH8OnMAM8-UjZ9Q&gclid=CjwKCAjwoOjVBhArEiwAUwDak2xfobIQtLejNN6keT8NkXonF8mNTWjo_I9okixl-Z3u59iLVSWNRBoC5McQAvD_BwE">RAIS</a>
-  </div>
+  <header class="hero">
+    <nav class="nav">
+      <div class="logo">🐾 PawSky</div>
+      <div class="nav-links">
+        <a href="#learn">Learn</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#game">Flying Dog</a>
+        <a href="#leaderboard">World Ranking</a>
+      </div>
+    </nav>
+    <h1>For Dog Lovers, Everywhere</h1>
+    <p>Discover amazing dog facts, test your knowledge, play <strong>Flying Dog</strong>, record your run, and climb the worldwide leaderboard!</p>
+    <a href="#game" class="btn-primary">Play Flying Dog Now</a>
+  </header>
+
+  <main>
+    <!-- Interactive Learning Section -->
+    <section id="learn" class="section">
+      <h2>Learn About Dogs</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-group="all">All</button>
+        <button class="filter-btn" data-group="smart">Smartest</button>
+        <button class="filter-btn" data-group="fluffy">Fluffy</button>
+        <button class="filter-btn" data-group="family">Family</button>
+      </div>
+      <div id="breed-grid" class="card-grid"></div>
+    </section>
+
+    <!-- Quick Interactive Quiz -->
+    <section id="quiz" class="section alt-bg">
+      <h2>Quick Dog Lover Quiz</h2>
+      <div class="quiz-box">
+        <p id="quiz-question">Loading question...</p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+        <button id="next-quiz-btn" class="btn-secondary hidden">Next Question</button>
+      </div>
+    </section>
+
+    <!-- Flying Dog Game + Recorder -->
+    <section id="game" class="section">
+      <h2>Flying Dog (Fluffy Edition)</h2>
+      <p class="subtitle">Tap, click, or press <strong>Space</strong> to flap through the bone gates! Record your run and save your score worldwide.</p>
+
+      <div class="game-wrapper">
+        <canvas id="gameCanvas" width="400" height="520"></canvas>
+
+        <div class="game-controls">
+          <div class="score-bar">
+            <span>Score: <strong id="current-score">0</strong></span>
+            <span>Best (Local): <strong id="local-best">0</strong></span>
+          </div>
+
+          <button id="start-btn" class="btn-primary">Start / Restart</button>
+          <button id="record-btn" class="btn-record">⏺ Record Gameplay</button>
+          <a id="download-video" class="btn-secondary hidden" download="flying-dog-run.webm">⬇ Download Video</a>
+
+          <!-- Submit Score to Worldwide Ranking -->
+          <div class="submit-box">
+            <input type="text" id="player-name" maxlength="18" placeholder="Your nickname" />
+            <input type="text" id="player-country" maxlength="2" placeholder="TH / PH / US" />
+            <button id="save-score-btn" class="btn-primary">Save to World Ranking</button>
+          </div>
+          <p id="save-status" class="status-msg"></p>
+
+          <!-- Social Share Buttons -->
+          <div class="share-box">
+            <p>Share your score:</p>
+            <div class="share-buttons">
+              <button id="share-native" class="btn-share">Share</button>
+              <button id="share-fb" class="btn-share">Facebook</button>
+              <button id="share-x" class="btn-share">X / Twitter</button>
+              <button id="copy-link" class="btn-share">Copy Score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worldwide Leaderboard -->
+    <section id="leaderboard" class="section alt-bg">
+      <h2>🌍 Permanent Worldwide Ranking</h2>
+      <button id="refresh-lb" class="btn-secondary">Refresh Ranking</button>
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Country</th>
+            <th>Score</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="5">Loading rankings...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS, JavaScript, GitHub & Cloudflare • Made for Dog Lovers 🐶</p>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
