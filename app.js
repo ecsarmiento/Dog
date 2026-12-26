@@ -1,5 +1,5 @@
-// Replace with your Cloudflare Worker URL after deploying worker.js
-const LEADERBOARD_API = "https://YOUR-WORKER-SUBDOMAIN.workers.dev/api/leaderboard";
+// Cloudflare Worker URL for the permanent worldwide leaderboard
+const LEADERBOARD_API = "https://blue-firefly-5688.ecsarmiento03.workers.dev";
 
 /* ---------- 1. LEARN ABOUT DOGS ---------- */
 const breeds = [
@@ -367,7 +367,7 @@ async function fetchLeaderboard() {
     const res = await fetch(LEADERBOARD_API);
     if (!res.ok) throw new Error("API unavailable");
     const data = await res.json();
-    renderLeaderboard(data);
+    renderLeaderboard(Array.isArray(data) ? data : (data.scores || []));
   } catch {
     renderLeaderboard(getLocalBoard());
   }
@@ -387,7 +387,7 @@ saveBtn.addEventListener("click", async () => {
     });
     if (!res.ok) throw new Error("Failed");
     const updated = await res.json();
-    renderLeaderboard(updated);
+    renderLeaderboard(Array.isArray(updated) ? updated : (updated.scores || []));
     saveStatus.textContent = "✅ Saved to worldwide ranking!";
   } catch {
     const local = getLocalBoard();
